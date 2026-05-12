@@ -1,0 +1,18 @@
+services:
+  agentframework:
+    image: agentframework
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - Redis__Enabled=true
+      - Redis__ConnectionString=redis:6379
+      - Redis__KeyPrefix=agentframework
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
